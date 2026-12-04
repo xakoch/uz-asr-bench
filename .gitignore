@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+data/fleurs_uz/audio/
+data/fleurs_uz/*.tar.gz
+logs/
