@@ -15,7 +15,20 @@ FLEURS Uzbek (`uz_uz`) test set, first 200 clips sorted by file name (~41 minute
 Lower is better.
 
 <!-- RESULTS:START -->
-_Running — results will appear here._
+| System | Clips | WER % | CER % | RTF (CPU) |
+|---|---:|---:|---:|---:|
+| GigaAM Multilingual v2 RNN-T, punctuated head (`e2e`) | 200 | **7.0** | **2.0** | 2.12 |
+| GigaAM Multilingual v2 RNN-T, plain head (`raw`) | 200 | 10.0 | 4.1 | 2.12 |
+| Whisper large-v3-turbo | — | _pending_ | _pending_ | — |
+
+**First findings**
+
+- GigaAM handles read Uzbek well: about 7 wrong words in 100, 2 wrong characters in 100.
+- Most of the gap between the two GigaAM heads is **numbers**. The plain head writes them as words
+  (`o'n yetti`, `bir ming to'qqiz yuz qirqinchi`), the punctuated head and the FLEURS references use digits
+  (`17`, `1940`). A number normalizer (words ↔ digits) is the obvious next step for fair scoring and for
+  real apps that need digits (prices, phone numbers, dates).
+- On a 4-thread CPU without GPU GigaAM runs at ~2× real time (2 s of compute per 1 s of speech).
 <!-- RESULTS:END -->
 
 - **WER** — word error rate, **CER** — character error rate, after normalization (see below).
@@ -81,7 +94,8 @@ Write `scripts/run_<name>.py` that appends `{"file": ..., "hyp": ..., "sec": ...
 - [ ] Full 862-clip FLEURS test set
 - [ ] More models: Whisper small/medium, MMS, wav2vec2/Conformer models fine-tuned on Uzbek
 - [ ] More test data: Common Voice Uzbek, conversational and phone-quality speech, Uzbek-Russian code-switching
-- [ ] Error analysis: numbers, names, Latin/Cyrillic, loanwords
+- [ ] Number normalization for Uzbek (words ↔ digits) and scoring with it
+- [ ] Error analysis: names, Latin/Cyrillic, loanwords
 
 ## License
 

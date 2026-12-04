@@ -1,0 +1,16 @@
+[
+  {
+    "system": "gigaam-multilingual_v2_rnnt-e2e",
+    "clips": 200,
+    "wer": 6.963713980789754,
+    "cer": 1.963501182832038,
+    "rtf": 2.118168728319916
+  },
+  {
+    "system": "gigaam-multilingual_v2_rnnt-raw",
+    "clips": 200,
+    "wer": 10.032017075773746,
+    "cer": 4.12639405204461,
+    "rtf": 2.1186923227959946
+  }
+]
